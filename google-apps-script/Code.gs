@@ -1,4 +1,4 @@
-// RSVP receiver for the Zeinab & Ranil engagement site.
+// RSVP receiver for the Chrishani & Nuwantha wedding site.
 // Paste this into Extensions > Apps Script of the RSVP spreadsheet, then deploy as a web app
 // (see google-apps-script/README.md).
 

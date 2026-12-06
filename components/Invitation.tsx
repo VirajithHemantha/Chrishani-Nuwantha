@@ -5,7 +5,7 @@ import Icon, { type IconName } from "./Icon";
 import Countdown from "./Countdown";
 import CalendarButton from "./CalendarButton";
 import RsvpForm from "./RsvpForm";
-import { coupleNames, mapsEmbed, mapsLink, wedding } from "@/lib/wedding";
+import { churchMapsLink, coupleNames, mapsEmbed, mapsLink, wedding } from "@/lib/wedding";
 
 type Phase = "closed" | "opening" | "gone" | "removed";
 
@@ -38,6 +38,14 @@ const parents = wedding.parents.filter((p) => p.names.trim());
 function Monogram({ className }: { className?: string }) {
   const [a, b] = wedding.monogram;
   return <span className={className}>{a}<span className="amp">&amp;</span>{b}</span>;
+}
+
+function Ornament() {
+  return (
+    <div className="ornament" aria-hidden="true">
+      <span /><img src="/assets/autumn/orange-flower.webp" alt="" /><span />
+    </div>
+  );
 }
 
 export default function Invitation({ guest = "" }: { guest?: string }) {
@@ -111,6 +119,10 @@ export default function Invitation({ guest = "" }: { guest?: string }) {
 
   return (
     <>
+      {/* Two maple leaves drift down once when the page opens */}
+      <span className="leaf-fall one" aria-hidden="true"><img src="/assets/autumn/maple-leaf.webp" alt="" /></span>
+      <span className="leaf-fall two" aria-hidden="true"><img src="/assets/autumn/maple-leaf.webp" alt="" /></span>
+
       {/* ============ ENVELOPE INTRO ============ */}
       {phase !== "removed" && (
         <div id="intro" className={introClass} role="dialog" aria-label="Tap the wax seal to open your invitation">
@@ -120,8 +132,8 @@ export default function Invitation({ guest = "" }: { guest?: string }) {
             <p className="intro-names">{coupleNames}</p>
           </div>
           <div className="envelope">
-            <img src="/assets/envelope-closed.webp" alt="" className="env-img env-closed" draggable={false} fetchPriority="high" />
-            <img src="/assets/envelope-open.webp" alt="" className="env-img env-open" draggable={false} />
+            <img src="/assets/autumn/envelope-closed.webp" alt="" className="env-img env-closed" draggable={false} fetchPriority="high" />
+            <img src="/assets/autumn/envelope-open.webp" alt="" className="env-img env-open" draggable={false} />
             <span className="env-guest" aria-hidden="true">{guest || "Our Dear Guest"}</span>
             <span className="env-date" aria-hidden="true">{wedding.dateShort}</span>
             <Monogram className="env-mono monogram" />
@@ -134,12 +146,18 @@ export default function Invitation({ guest = "" }: { guest?: string }) {
         </div>
       )}
 
+      {introDone && (
+        <div className="leaves" aria-hidden="true">
+          {[0, 1, 2].map((i) => (
+            <span key={i} className={`leaf l${i}`}><img src="/assets/autumn/maple-leaf.webp" alt="" /></span>
+          ))}
+        </div>
+      )}
+
       <main id="main">
         {/* ============ HEADER ============ */}
         <header className="site-header">
-          <a href="#hero" className="logo" aria-label={`${wedding.partner1} and ${wedding.partner2}`}>
-            {wedding.monogram[0]}<span className="amp">&amp;</span>{wedding.monogram[1]}
-          </a>
+          <span aria-hidden="true" />
           <nav className="top-nav">
             {topNav.map((n) => (
               <a key={n.id} href={`#${n.id}`} className={active === n.id ? "active" : ""}>{n.label}</a>
@@ -149,8 +167,8 @@ export default function Invitation({ guest = "" }: { guest?: string }) {
         </header>
 
         {/* ============ HERO ============ */}
-        <section id="hero" className="wrap hero">
-          <div className="hero-grid">
+        <section id="hero" className="hero">
+          <div className="wrap hero-grid">
             <div className="hero-text reveal">
               <span className="kicker">Together with their families</span>
               <h1 className="hero-names">
@@ -158,8 +176,8 @@ export default function Invitation({ guest = "" }: { guest?: string }) {
                 <span className="and">and</span>
                 <span className="big">{wedding.partner2}</span>
               </h1>
-              <p className="hero-sub">Invite you to their {wedding.eventName.toLowerCase()}</p>
-              <div className="divider" aria-hidden="true"><span /><i /><span /></div>
+              <p className="hero-sub">Request the pleasure of your company at their {wedding.eventName.toLowerCase()}</p>
+              <Ornament />
               {parents.length > 0 && (
                 <div className="parents">
                   {parents.map((p) => (
@@ -177,25 +195,25 @@ export default function Invitation({ guest = "" }: { guest?: string }) {
                   <span className="gn-line">to celebrate our special day with us.</span>
                 </div>
               )}
-              <a href="#rsvp" className="btn">You&apos;re invited <Icon name="arrow" size={16} stroke={1.6} /></a>
-              <a href="#events" className="scroll-cue">Scroll<span><Icon name="chevron" size={16} stroke={1.6} /></span></a>
+              <a href="#rsvp" className="btn">Kindly reply <Icon name="arrow" size={16} stroke={1.6} /></a>
             </div>
 
             <div className="hero-visual">
-              <div className="hero-card-wrap">
-                <img src="/assets/sprig.webp" alt="" aria-hidden="true" className="hero-sprig" />
-                <img src="/assets/wax-seal.webp" alt="" aria-hidden="true" className="hero-seal" />
-                <div className="hero-portrait reveal-scale">
-                  <div className="hero-stage">
-                    <img src="/assets/couple.webp" alt={`Illustration of ${wedding.partner1} and ${wedding.partner2}`} className="hero-couple" />
-                    <span className="hero-badge">{wedding.dateShort}</span>
-                  </div>
+              <figure className="hero-frame reveal-scale">
+                <div className="hero-arch">
+                  <img src="/assets/autumn/couple.webp" alt={`${wedding.partner1} and ${wedding.partner2}`} className="hero-couple" />
                 </div>
-              </div>
+                <img src="/assets/autumn/corner-bouquet.webp" alt="" aria-hidden="true" className="hero-bouquet bl" />
+                <img src="/assets/autumn/corner-bouquet.webp" alt="" aria-hidden="true" className="hero-bouquet tr" />
+                <span className="hero-medal" aria-hidden="true">
+                  <span className="hm-day">{wedding.dateShort.split(" . ")[0]}</span>
+                  <span className="hm-rest">{wedding.dateLong.split(" ").slice(1).join(" ")}</span>
+                </span>
+              </figure>
             </div>
           </div>
 
-          <div className="explore reveal">
+          <div className="wrap explore reveal">
             <div className="explore-head">
               <span className="script-label">explore</span>
               <h2>Our Celebration</h2>
@@ -203,7 +221,7 @@ export default function Invitation({ guest = "" }: { guest?: string }) {
             <div className="tiles">
               {tiles.map((t) => (
                 <a key={t.title} href={t.href} className={`tile reveal${t.accent ? " tile-accent" : ""}`}>
-                  <span className="tile-icon"><Icon name={t.icon} size={24} stroke={1.4} /></span>
+                  <span className="tile-icon"><Icon name={t.icon} size={22} stroke={1.4} /></span>
                   <span className="tile-pre">{t.pre}</span>
                   <span className="tile-title">{t.title}</span>
                   {t.sub && <span className="tile-sub">{t.sub}</span>}
@@ -215,13 +233,13 @@ export default function Invitation({ guest = "" }: { guest?: string }) {
 
         {/* ============ COUNTDOWN ============ */}
         <section id="countdown" className="countdown">
-          <img src="/assets/band-sprig.webp" alt="" aria-hidden="true" className="band-sprig left" />
-          <img src="/assets/band-sprig.webp" alt="" aria-hidden="true" className="band-sprig right" />
           <div className="band">
-            <img src="/assets/torn-band.webp" alt="" aria-hidden="true" className="torn" />
+            <img src="/assets/autumn/torn-band.webp" alt="" aria-hidden="true" className="torn" />
+            <img src="/assets/autumn/bouquet.webp" alt="" aria-hidden="true" className="band-bouquet left" />
+            <img src="/assets/autumn/bouquet.webp" alt="" aria-hidden="true" className="band-bouquet right" />
             <div className="band-inner reveal">
               <div className="band-script">We&apos;re getting</div>
-              <h2 className="band-title">Engaged</h2>
+              <h2 className="band-title">Married</h2>
               <Countdown to={wedding.start} />
             </div>
           </div>
@@ -232,59 +250,60 @@ export default function Invitation({ guest = "" }: { guest?: string }) {
           <div className="sec-head reveal">
             <span className="kicker">{wedding.dateLong}</span>
             <h2>The <span className="script">Details</span></h2>
+            <Ornament />
             <p className="lead">Here&apos;s how our special day will unfold. We&apos;d love for you to be there for every moment.</p>
           </div>
-          <div className="events">
-            {wedding.events.map((ev) => (
-              <div className="event reveal" key={ev.title}>
-                <span className="ev-icon"><Icon name={ev.icon as IconName} size={26} stroke={1.3} /></span>
-                <span className="ev-title">{ev.title}</span>
-                <div className="ev-time">{ev.time}</div>
-                <span className="ev-rule" aria-hidden="true" />
-                <p>{ev.note}</p>
-              </div>
-            ))}
-          </div>
 
-          <div className="dress reveal">
-            <span className="ev-icon"><Icon name="hanger" size={26} stroke={1.3} /></span>
-            <span className="ev-title">Dress Code</span>
-            <div className="dress-title">{wedding.dressCode.title}</div>
-            <ul className="swatches">
-              {wedding.dressCode.colors.map((c) => (
-                <li key={c.name}>
-                  <span className="swatch" style={{ background: c.hex }} />
-                  <span className="sw-name">{c.name}</span>
-                </li>
-              ))}
-            </ul>
-            <p>{wedding.dressCode.note}</p>
-          </div>
+          <ol className="timeline">
+            {wedding.events.map((ev) => (
+              <li className="tl-item reveal" key={ev.title}>
+                <div className="tl-time">{ev.time}</div>
+                <span className="tl-dot"><Icon name={ev.icon as IconName} size={22} stroke={1.4} /></span>
+                <div className="tl-card">
+                  <h3 className="tl-title">{ev.title}</h3>
+                  <p>{ev.note}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
 
           <CalendarButton />
         </section>
 
         {/* ============ LOCATION ============ */}
-        <section id="venue" className="wrap section">
-          <div className="sec-head reveal">
-            <span className="kicker">How to find us</span>
-            <h2>The <span className="script">Location</span></h2>
-          </div>
-          <div className="venue-grid">
-            <div className="venue-card-col">
-              <div className="venue-card">
-                <span className="ev-icon small"><Icon name="pin" size={22} stroke={1.4} /></span>
-                <div className="venue-info">
-                  <span className="ev-title sm">Venue</span>
-                  <h3>{wedding.venue.name}</h3>
-                  <p>{wedding.venue.address}</p>
-                  <a className="dir-link" href={mapsLink} target="_blank" rel="noopener noreferrer">
-                    <Icon name="navigate" size={14} stroke={1.6} /> Get directions
-                  </a>
-                </div>
-              </div>
+        <section id="venue" className="venue-sec">
+          <div className="wrap section">
+            <div className="sec-head reveal">
+              <span className="kicker">How to find us</span>
+              <h2>The <span className="script">Location</span></h2>
+              <Ornament />
             </div>
-            <div className="map-col">
+            <div className="venues">
+              {[
+                { kind: "Wedding Mass", icon: "rings" as IconName, time: wedding.events[0].time, place: wedding.church, link: churchMapsLink, img: "/assets/autumn/church.webp" },
+                { kind: "Reception", icon: "glass" as IconName, time: wedding.events[1].time, place: wedding.venue, link: mapsLink, img: "/assets/autumn/hotel.webp" },
+              ].map((v) => (
+                <article className="venue-card reveal" key={v.kind}>
+                  <div className="vc-visual">
+                    <span className="vc-stars" aria-hidden="true" />
+                    <img src={v.img} alt={v.place.name} className="vc-building" loading="lazy" />
+                  </div>
+                  <div className="vc-head">
+                    <Icon name={v.icon} size={18} stroke={1.5} />
+                    <span className="vc-kind">{v.kind}</span>
+                    <span className="vc-time">{v.time}</span>
+                  </div>
+                  <div className="vc-body">
+                    <h3>{v.place.name}</h3>
+                    <p>{v.place.address}</p>
+                    <a className="dir-link" href={v.link} target="_blank" rel="noopener noreferrer">
+                      <Icon name="navigate" size={14} stroke={1.6} /> Get directions
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <div className="map-col reveal">
               <div className="map">
                 <iframe title={`Map of ${wedding.venue.name}`} src={mapsEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
               </div>
@@ -297,20 +316,29 @@ export default function Invitation({ guest = "" }: { guest?: string }) {
 
         {/* ============ RSVP ============ */}
         <section id="rsvp" className="rsvp">
+          <img src="/assets/autumn/corner-bouquet.webp" alt="" aria-hidden="true" className="rsvp-bouquet tl" />
+          <img src="/assets/autumn/corner-bouquet.webp" alt="" aria-hidden="true" className="rsvp-bouquet br" />
           <div className="rsvp-inner reveal">
             <span className="kicker">We&apos;d love to have you</span>
             <h2 className="rsvp-title">Kindly <span className="script">Rsvp</span></h2>
             <p className="lead narrow">Your presence is the greatest gift. Please let us know if you&apos;ll be joining us.</p>
             <p className="rsvp-by">Please reply at your earliest convenience</p>
-            <RsvpForm defaultName={guest} />
+            <div className="rsvp-card">
+              <img src="/assets/autumn/roses-tl.webp" alt="" aria-hidden="true" className="paper-roses tl" />
+              <img src="/assets/autumn/roses-br.webp" alt="" aria-hidden="true" className="paper-roses br" />
+              <RsvpForm defaultName={guest} />
+            </div>
           </div>
         </section>
 
         {/* ============ FOOTER ============ */}
         <section id="footer" className="wrap footer-sec">
           <div className="footer-card reveal">
+            <img src="/assets/autumn/roses-tl.webp" alt="" aria-hidden="true" className="paper-roses tl" />
+            <img src="/assets/autumn/roses-br.webp" alt="" aria-hidden="true" className="paper-roses br" />
             <div className="f-kicker">{wedding.eventName}</div>
             <div className="f-date">{wedding.dateShort}</div>
+            <Ornament />
             <div className="f-script">We can&apos;t wait to celebrate with you!</div>
             <div className="f-names">{coupleNames}</div>
             {wedding.contacts.length > 0 && <div className="f-phones">

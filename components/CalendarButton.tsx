@@ -14,12 +14,14 @@ export default function CalendarButton() {
     const start = new Date(wedding.start);
     const end = new Date(wedding.end);
     const title = `${coupleNames} · ${wedding.eventName}`;
-    const location = `${wedding.venue.name}, ${wedding.venue.address}`;
+    const location = `${wedding.church.name}, ${wedding.church.address}`;
+    const details = wedding.events.map((e) => `${e.title}: ${e.time} · ${e.note}`).join("\n");
     const google =
       "https://calendar.google.com/calendar/render?action=TEMPLATE" +
       "&text=" + encodeURIComponent(title) +
       "&dates=" + stamp(start) + "/" + stamp(end) +
-      "&location=" + encodeURIComponent(location);
+      "&location=" + encodeURIComponent(location) +
+      "&details=" + encodeURIComponent(details);
     const file = [
       "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Wedding//Invite//EN",
       "BEGIN:VEVENT",
@@ -29,6 +31,7 @@ export default function CalendarButton() {
       `DTEND:${stamp(end)}`,
       `SUMMARY:${title}`,
       `LOCATION:${location.replace(/,/g, "\\,")}`,
+      `DESCRIPTION:${details.replace(/,/g, "\\,").replace(/\n/g, "\\n")}`,
       "END:VEVENT", "END:VCALENDAR",
     ].join("\r\n");
     return { google, ics: "data:text/calendar;charset=utf-8," + encodeURIComponent(file) };
@@ -53,13 +56,13 @@ export default function CalendarButton() {
         <span className="cal-ic"><Icon name="calendarPlus" size={18} stroke={1.6} /></span>
         <span className="cal-text">
           <span className="cal-title">Save Our Date</span>
-          <span className="cal-sub">Add the engagement to your calendar</span>
+          <span className="cal-sub">Add the wedding to your calendar</span>
         </span>
         <span className="cal-chev"><Icon name="chevron" size={16} stroke={1.6} /></span>
       </button>
       <div className="cal-menu" id="calMenu" role="menu" hidden={!open} onClick={() => setOpen(false)}>
         <a role="menuitem" href={google} target="_blank" rel="noopener noreferrer">Google Calendar</a>
-        <a role="menuitem" href={ics} download="engagement-invitation.ics">Apple / Outlook (.ics)</a>
+        <a role="menuitem" href={ics} download="wedding-invitation.ics">Apple / Outlook (.ics)</a>
       </div>
     </div>
   );
