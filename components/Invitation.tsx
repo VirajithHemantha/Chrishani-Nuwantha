@@ -201,7 +201,7 @@ export default function Invitation({ guest = "" }: { guest?: string }) {
             <div className="hero-visual">
               <figure className="hero-frame reveal-scale">
                 <div className="hero-arch">
-                  <img src="/assets/autumn/couple.webp" alt={`${wedding.partner1} and ${wedding.partner2}`} className="hero-couple" />
+                  <img src="/assets/autumn/couple-rings.webp" alt={`${wedding.partner1} and ${wedding.partner2}`} className="hero-couple" />
                 </div>
                 <img src="/assets/autumn/corner-bouquet.webp" alt="" aria-hidden="true" className="hero-bouquet bl" />
                 <img src="/assets/autumn/corner-bouquet.webp" alt="" aria-hidden="true" className="hero-bouquet tr" />
