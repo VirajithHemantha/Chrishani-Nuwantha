@@ -280,13 +280,13 @@ export default function Invitation({ guest = "" }: { guest?: string }) {
             </div>
             <div className="venues">
               {[
-                { kind: "Wedding Mass", icon: "rings" as IconName, time: wedding.events[0].time, place: wedding.church, link: churchMapsLink, img: "/assets/autumn/church.webp" },
-                { kind: "Reception", icon: "glass" as IconName, time: wedding.events[1].time, place: wedding.venue, link: mapsLink, img: "/assets/autumn/hotel.webp" },
+                { kind: "Wedding Mass", icon: "rings" as IconName, time: wedding.events[0].time, place: wedding.church, link: churchMapsLink, img: "/assets/autumn/church-photo.webp", photo: true },
+                { kind: "Reception", icon: "glass" as IconName, time: wedding.events[1].time, place: wedding.venue, link: mapsLink, img: "/assets/autumn/hotel.webp", photo: false },
               ].map((v) => (
                 <article className="venue-card reveal" key={v.kind}>
                   <div className="vc-visual">
                     <span className="vc-stars" aria-hidden="true" />
-                    <img src={v.img} alt={v.place.name} className="vc-building" loading="lazy" />
+                    <img src={v.img} alt={v.place.name} className={v.photo ? "vc-building vc-photo" : "vc-building"} loading="lazy" />
                   </div>
                   <div className="vc-head">
                     <Icon name={v.icon} size={18} stroke={1.5} />
