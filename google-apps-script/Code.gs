@@ -2,7 +2,7 @@
 // Paste this into Extensions > Apps Script of the RSVP spreadsheet, then deploy as a web app
 // (see google-apps-script/README.md).
 
-const SPREADSHEET_ID = "1ukfkiDbHBMr-myCboCcR1I3P00aD-txlVuuGBvVgaXs";
+const SPREADSHEET_ID = "1mcsyMG5lrUr3id4cRi5CVlFOmm6ED36F3kHfTLXjZNE";
 const SHEET_NAME = "RSVP";
 const HEADERS = ["Timestamp", "Name", "Attending", "Guests", "Invited As"];
 

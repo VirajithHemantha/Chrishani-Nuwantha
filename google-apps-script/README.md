@@ -1,7 +1,7 @@
 # RSVP → Google Sheet
 
 RSVPs from the site are saved to the **RSVP** tab of
-[this spreadsheet](https://docs.google.com/spreadsheets/d/1ukfkiDbHBMr-myCboCcR1I3P00aD-txlVuuGBvVgaXs/edit).
+[this spreadsheet](https://docs.google.com/spreadsheets/d/1mcsyMG5lrUr3id4cRi5CVlFOmm6ED36F3kHfTLXjZNE/edit).
 
 Columns: **Timestamp · Name · Attending · Guests · Invited As**
 ("Invited As" is the guest name from their personal invite link, blank for the general link.)
@@ -16,8 +16,7 @@ Columns: **Timestamp · Name · Attending · Guests · Invited As**
    - Execute as: **Me**
    - Who has access: **Anyone**
    → **Deploy**, then copy the **Web app URL** (ends in `/exec`).
-5. Put the URL in `rsvpScriptUrl` in `lib/wedding.ts`
-   (or set the `RSVP_SCRIPT_URL` environment variable, which takes priority).
+5. Put the URL in `rsvpScriptUrl` in `lib/wedding.ts`.
 
 ## Changing the script later
 

@@ -45,19 +45,21 @@ export const wedding = {
   ],
 
   // Add phone numbers like { label: "Chrishani · 07X XXX XXXX", href: "tel:07XXXXXXXX", whatsapp: false }
-  contacts: [] as { label: string; href: string; whatsapp: boolean }[],
+  contacts: [
+    { label: "Chrishani · 076 039 6986", href: "tel:+94760396986", whatsapp: false },
+    { label: "Nuwantha · 071 522 4912", href: "tel:+94715224912", whatsapp: false },
+  ] as { label: string; href: string; whatsapp: boolean }[],
 
   maxGuests: 6,
 
   // Google Apps Script web app that saves RSVPs to the sheet (google-apps-script/Code.gs).
-  // The RSVP_SCRIPT_URL environment variable overrides this.
-  rsvpScriptUrl: "https://script.google.com/macros/s/AKfycbzvHSXCh9NvnbWSJI6D8TTP366a4CVwVPmWbF1u5M0gEC-Y2ZHy6PdPqCUy46K5S8FBYA/exec",
+  rsvpScriptUrl: "https://script.google.com/macros/s/AKfycbzgOgOPLbIz2hnlr9BZrPWbAoRWDJu6UeAgGZaQszYIuIVGN1YXXqrVaiqH_jbwRUj00w/exec",
 };
 
 export const coupleNames = `${wedding.partner1} & ${wedding.partner2}`;
 
 // Link-preview image for WhatsApp, Facebook, etc.
-export const ogImage = { url: "/assets/og-image.jpg", width: 1200, height: 1200, alt: `${coupleNames} · ${wedding.eventName}` };
+export const ogImage = { url: "/assets/og-chrishani-nuwantha.jpg", width: 1200, height: 1200, alt: `${coupleNames} · ${wedding.eventName}` };
 
 export const mapsLink =
   "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(wedding.venue.mapQuery);
